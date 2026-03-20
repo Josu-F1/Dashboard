@@ -159,7 +159,7 @@ function CardComponent({ card }: { card: SolutionCard }) {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col animate-rise">
-      <div className={`h-1.5 w-full ${isAlta ? "bg-gradient-to-r from-red-500 to-red-400" : "bg-gradient-to-r from-amber-500 to-amber-400"}`} />
+      <div className={`h-1.5 w-full ${isAlta ? "bg-gradient-to-r from-red-500 to-red-400" : "bg-gradient-to-r from-sky-500 to-blue-400"}`} />
 
       <div className="p-4 flex flex-col gap-3 flex-1">
         <div className="flex items-start justify-between gap-2">
@@ -174,7 +174,7 @@ function CardComponent({ card }: { card: SolutionCard }) {
           <span className={`flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold ${
             isAlta
               ? "bg-red-50 text-red-600 border border-red-200"
-              : "bg-amber-50 text-amber-700 border border-amber-200"
+                : "bg-sky-50 text-sky-700 border border-sky-200"
           }`}>
             {isAlta ? <AlertCircle size={9} /> : <AlertTriangle size={9} />}
             {card.priority}
@@ -225,7 +225,7 @@ export function Tab2Soluciones({ platformFilter, severityFilter }: Tab2Props) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-2xl border border-slate-200 bg-gradient-to-r from-white via-slate-50 to-amber-50 px-5 py-4 animate-rise">
+      <section className="rounded-2xl border border-slate-200 bg-gradient-to-r from-white via-slate-50 to-blue-50 px-5 py-4 animate-rise">
         <h2 className="text-[19px] font-semibold text-slate-900 leading-tight">Plan de soluciones priorizado</h2>
         <p className="text-[13px] text-slate-600 mt-1">
           Cada tarjeta resume problema, propuesta de mejora y criterio heurístico/WCAG para implementación directa.

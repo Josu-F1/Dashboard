@@ -83,6 +83,7 @@ const comparisonRows = [
 ];
 
 interface MatrixDot {
+  id: string;
   label: string;
   x: number;
   y: number;
@@ -91,19 +92,25 @@ interface MatrixDot {
 }
 
 const matrixDots: MatrixDot[] = [
-  { label: "Cambiar placeholder buscador", x: 15, y: 82, zone: "do-first", platform: "COU" },
-  { label: "Agregar label campo código", x: 25, y: 76, zone: "do-first", platform: "fCC" },
-  { label: "Toast confirmación fCC", x: 32, y: 70, zone: "do-first", platform: "fCC" },
-  { label: "Mejorar contraste textos", x: 22, y: 32, zone: "fill", platform: "COU" },
-  { label: "Eliminar tarjeta obligatoria", x: 72, y: 88, zone: "plan", platform: "COU" },
-  { label: "Enriquecer dropdown", x: 78, y: 80, zone: "plan", platform: "COU" },
-  { label: "Badge \"Inscrito\" catálogo", x: 63, y: 74, zone: "plan", platform: "Both" },
+  { id: "P1", label: "Cambiar placeholder buscador", x: 15, y: 82, zone: "do-first", platform: "COU" },
+  { id: "P2", label: "Agregar label campo código", x: 25, y: 76, zone: "do-first", platform: "fCC" },
+  { id: "P3", label: "Toast confirmación fCC", x: 32, y: 70, zone: "do-first", platform: "fCC" },
+  { id: "P4", label: "Mejorar contraste textos", x: 22, y: 32, zone: "fill", platform: "COU" },
+  { id: "P5", label: "Eliminar tarjeta obligatoria", x: 72, y: 88, zone: "plan", platform: "COU" },
+  { id: "P6", label: "Enriquecer dropdown", x: 78, y: 80, zone: "plan", platform: "COU" },
+  { id: "P7", label: "Badge \"Inscrito\" catálogo", x: 63, y: 74, zone: "plan", platform: "Both" },
 ];
 
 const zoneColors: Record<string, string> = {
   "do-first": "#1D4ED8",
   plan: "#334155",
   fill: "#94A3B8",
+};
+
+const zoneLabels: Record<MatrixDot["zone"], string> = {
+  "do-first": "Alto impacto + Bajo esfuerzo",
+  plan: "Alto impacto + Alto esfuerzo",
+  fill: "Bajo impacto + Bajo esfuerzo",
 };
 
 function StarRating({ rating, max }: { rating: number; max: number }) {
@@ -118,9 +125,9 @@ function StarRating({ rating, max }: { rating: number; max: number }) {
             size={14}
             className={
               filled
-                ? "text-amber-500 fill-amber-500"
+                ? "text-blue-500 fill-blue-500"
                 : half
-                  ? "text-amber-300 fill-amber-100"
+                  ? "text-blue-300 fill-blue-100"
                   : "text-gray-200"
             }
           />
@@ -134,72 +141,75 @@ function PriorityMatrix() {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 animate-rise">
       <h3 className="text-[14px] font-semibold text-gray-800 mb-4">Matriz de Prioridades · Impacto vs. Esfuerzo</h3>
-      <div className="relative" style={{ height: 320 }}>
-        <div
-          className="absolute grid grid-cols-2 grid-rows-2 rounded overflow-hidden"
-          style={{ top: 0, left: 32, right: 0, bottom: 24 }}
-        >
-          <div className="bg-blue-50 border border-blue-100 flex items-start justify-end p-2">
-            <span className="text-[10px] font-semibold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">Do First</span>
+
+      <div className="grid grid-cols-1 xl:grid-cols-[1.65fr_1fr] gap-4">
+        <div className="relative h-[360px] rounded-xl border border-slate-200 overflow-hidden bg-white">
+          <div className="absolute inset-0 grid grid-cols-2 grid-rows-2">
+            <div className="bg-blue-50/70 border-b border-r border-blue-100" />
+            <div className="bg-slate-50/80 border-b border-slate-200" />
+            <div className="bg-gray-50/70 border-r border-slate-200" />
+            <div className="bg-red-50/50" />
           </div>
-          <div className="bg-slate-50 border border-slate-100 flex items-start justify-start p-2">
-            <span className="text-[10px] font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">Planificar</span>
+
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute left-1/2 top-0 bottom-0 border-l border-dashed border-slate-300" />
+            <div className="absolute top-1/2 left-0 right-0 border-t border-dashed border-slate-300" />
           </div>
-          <div className="bg-gray-50 border border-gray-100 flex items-end justify-end p-2">
-            <span className="text-[10px] font-semibold text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">Fill-in</span>
+
+          <span className="absolute top-2 left-[42%] text-[10px] font-semibold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">Do First</span>
+          <span className="absolute top-2 right-[30%] text-[10px] font-semibold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">Planificar</span>
+          <span className="absolute bottom-2 left-[42%] text-[10px] font-semibold text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded">Fill-in</span>
+
+          <div className="absolute left-2 top-1/2 -translate-y-1/2 -rotate-90 origin-left text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-500">
+            Impacto
           </div>
-          <div className="bg-red-50/60 border border-red-100 flex items-end justify-start p-2">
-            <span className="text-[10px] font-semibold text-red-300 bg-red-50 px-1.5 py-0.5 rounded">Reconsiderar</span>
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-500">
+            Esfuerzo
           </div>
+          <span className="absolute bottom-2 left-8 text-[10px] text-slate-400">Bajo</span>
+          <span className="absolute bottom-2 right-3 text-[10px] text-slate-400">Alto</span>
+          <span className="absolute left-10 top-3 text-[10px] text-slate-400">Alto</span>
+          <span className="absolute left-10 bottom-8 text-[10px] text-slate-400">Bajo</span>
+
+          {matrixDots.map((dot) => (
+            <div
+              key={dot.id}
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${dot.x}%`, top: `${100 - dot.y}%` }}
+            >
+              <div
+                className="w-7 h-7 rounded-full text-white text-[10px] font-bold border-2 border-white shadow-md flex items-center justify-center"
+                style={{ backgroundColor: zoneColors[dot.zone] }}
+              >
+                {dot.id.replace("P", "")}
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="absolute left-0 top-0 bottom-6 flex items-center justify-center" style={{ width: 28 }}>
-          <span
-            className="text-[9px] text-gray-400 font-semibold tracking-widest uppercase"
-            style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-          >
-            Impacto en usabilidad
-          </span>
-        </div>
-
-        <div className="absolute bottom-0 left-8 right-0 flex items-center justify-center" style={{ height: 20 }}>
-          <span className="text-[9px] text-gray-400 font-semibold tracking-widest uppercase">
-            Esfuerzo de implementación →
-          </span>
-        </div>
-
-        <svg
-          className="absolute"
-          style={{ left: 32, top: 0, right: 0, bottom: 24, width: "calc(100% - 32px)", height: "calc(100% - 24px)" }}
-        >
-          {matrixDots.map((dot, i) => {
-            const cx = `${dot.x}%`;
-            const cy = `${100 - dot.y}%`;
-            const color = zoneColors[dot.zone];
-            return (
-              <g key={i}>
-                <circle cx={cx} cy={cy} r={7} fill={color} fillOpacity={0.85} stroke="white" strokeWidth={1.5} />
-                <foreignObject x={`${dot.x + 2.5}%`} y={`${100 - dot.y - 8}%`} width="130" height="44">
-                  <div
-                    style={{
-                      fontSize: 9,
-                      color: "#374151",
-                      background: "rgba(255,255,255,0.92)",
-                      borderRadius: 3,
-                      padding: "2px 5px",
-                      whiteSpace: "nowrap",
-                      border: "1px solid #e5e7eb",
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {dot.label}
-                    <span style={{ display: "block", color, fontWeight: 600 }}>{dot.platform}</span>
+        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-3">
+          {(Object.keys(zoneLabels) as MatrixDot["zone"][]).map((zone) => (
+            <div key={zone}>
+              <div className="text-[11px] font-semibold text-slate-700 mb-1.5">{zoneLabels[zone]}</div>
+              <div className="space-y-1.5">
+                {matrixDots.filter((dot) => dot.zone === zone).map((dot) => (
+                  <div key={dot.id} className="flex items-start gap-2 rounded-md border border-slate-200 bg-white p-2">
+                    <span
+                      className="mt-0.5 inline-flex w-5 h-5 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                      style={{ backgroundColor: zoneColors[dot.zone] }}
+                    >
+                      {dot.id.replace("P", "")}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[11px] text-slate-700 leading-snug">{dot.label}</div>
+                      <div className="text-[10px] text-slate-500 font-semibold">{dot.platform}</div>
+                    </div>
                   </div>
-                </foreignObject>
-              </g>
-            );
-          })}
-        </svg>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -246,9 +256,9 @@ export function Tab3Conclusion() {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-amber-50 border border-amber-200 px-5 py-3 flex items-center gap-3">
-          <AlertTriangle size={16} className="flex-shrink-0 text-amber-600" />
-          <div className="text-[12px] text-amber-800">
+        <div className="rounded-2xl bg-blue-50 border border-blue-200 px-5 py-3 flex items-center gap-3">
+          <AlertTriangle size={16} className="flex-shrink-0 text-blue-600" />
+          <div className="text-[12px] text-blue-800">
             <span className="font-semibold">Ambas plataformas</span> comparten una debilidad crítica: ausencia de indicadores de estado "Inscrito" en el catálogo
           </div>
         </div>
@@ -361,7 +371,7 @@ export function Tab3Conclusion() {
         )}
       </div>
 
-      <div className="border border-amber-200 rounded-2xl overflow-hidden bg-amber-50/70">
+      <div className="border border-blue-200 rounded-2xl overflow-hidden bg-blue-50/60">
         <SectionHeader title="Conclusión narrativa" open={openNarrative} onToggle={() => setOpenNarrative((v) => !v)} />
         {openNarrative && (
           <div className="p-5">
@@ -382,9 +392,9 @@ export function Tab3Conclusion() {
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-amber-200 flex items-center gap-2">
-              <Info size={11} className="text-amber-500 flex-shrink-0" />
-              <span className="text-[10px] text-amber-700">
+            <div className="mt-4 pt-3 border-t border-blue-200 flex items-center gap-2">
+              <Info size={11} className="text-blue-500 flex-shrink-0" />
+              <span className="text-[10px] text-blue-700">
                 Evaluado con WAVE · Objetivo Lighthouse Accesibilidad ≥ 90 · WCAG 2.1 Nivel AA
               </span>
             </div>

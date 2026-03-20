@@ -32,7 +32,7 @@ const platformOptions: { value: PlatformFilter; label: string }[] = [
 const severityOptions: { value: SeverityFilter; label: string; dot: string }[] = [
   { value: "all", label: "Todas", dot: "bg-slate-400" },
   { value: "Alta", label: "Severidad Alta", dot: "bg-red-500" },
-  { value: "Media", label: "Severidad Media", dot: "bg-amber-500" },
+  { value: "Media", label: "Severidad Media", dot: "bg-sky-500" },
 ];
 
 function CheckMark({ active }: { active: boolean }) {
@@ -100,7 +100,7 @@ export default function App() {
         <div className="px-5 py-3 md:px-6 bg-white/85 border-b border-slate-200/80 text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
           <span className="px-2 py-1 rounded-md border border-slate-200 bg-white">Grupo 6</span>
           <span className="px-2 py-1 rounded-md border border-slate-200 bg-white">Docente: Ing. Jose Ruben Caiza Caizabuano, Mg.</span>
-          <span className="px-2 py-1 rounded-md border border-slate-200 bg-amber-50 text-amber-700">Proyecto de comparación de usabilidad</span>
+          <span className="px-2 py-1 rounded-md border border-blue-200 bg-blue-50 text-blue-700">Proyecto de comparación de usabilidad</span>
         </div>
       </header>
 
@@ -181,7 +181,7 @@ export default function App() {
                   WAVE Accessibility
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  <span className="w-2 h-2 rounded-full bg-blue-400" />
                   Lighthouse Benchmarks
                 </div>
                 <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function App() {
               {severityFilter !== "all" && (
                 <>
                   <ChevronRight size={11} />
-                  <span className={`px-1.5 py-0.5 rounded border ${severityFilter === "Alta" ? "bg-red-50 text-red-700 border-red-200" : "bg-amber-50 text-amber-700 border-amber-200"}`}>
+                  <span className={`px-1.5 py-0.5 rounded border ${severityFilter === "Alta" ? "bg-red-50 text-red-700 border-red-200" : "bg-sky-50 text-sky-700 border-sky-200"}`}>
                     {severityFilter}
                   </span>
                 </>

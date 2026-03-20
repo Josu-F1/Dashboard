@@ -40,11 +40,11 @@ function PlatformBadge({ platform }: { platform: Platform }) {
 function SeverityBadge({ severity }: { severity: Severity }) {
   const styles: Record<Severity, string> = {
     Alta: "bg-red-50 text-red-700 border border-red-200",
-    Media: "bg-amber-50 text-amber-700 border border-amber-200",
+    Media: "bg-sky-50 text-sky-700 border border-sky-200",
   };
   const dots: Record<Severity, string> = {
     Alta: "bg-red-500",
-    Media: "bg-amber-500",
+    Media: "bg-sky-500",
   };
 
   return (
@@ -97,7 +97,7 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
       <section className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900 px-5 py-5 text-white animate-rise">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">
-            <Flame size={12} className="text-amber-300" />
+            <Flame size={12} className="text-blue-200" />
             Vista de hallazgos críticos
           </span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">
@@ -126,11 +126,11 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
           valueColor="text-red-600"
         />
         <KPICard
-          icon={<AlertTriangle size={18} className="text-amber-500" />}
+          icon={<AlertTriangle size={18} className="text-sky-500" />}
           value={3}
           label="Problemas moderados"
-          iconBg="bg-amber-50"
-          valueColor="text-amber-600"
+          iconBg="bg-sky-50"
+          valueColor="text-sky-600"
         />
         <KPICard
           icon={<Eye size={18} className="text-orange-500" />}
@@ -166,7 +166,7 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
                   key={row.id}
                   className={`group border-b border-slate-100 transition-colors hover:bg-blue-50/40 ${
                     i % 2 === 0 ? "bg-white" : "bg-gray-50/40"
-                  } ${row.severity === "Alta" ? "border-l-[3px] border-l-red-300" : "border-l-[3px] border-l-amber-300"}`}
+                  } ${row.severity === "Alta" ? "border-l-[3px] border-l-red-300" : "border-l-[3px] border-l-sky-300"}`}
                 >
                   <td className="px-4 py-3 text-gray-300 font-mono text-[11px]">{row.id}</td>
                   <td className="px-4 py-3"><PlatformBadge platform={row.platform} /></td>
