@@ -158,17 +158,15 @@ function CardComponent({ card }: { card: SolutionCard }) {
   const isAlta = card.priority === "Alta";
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden flex flex-col">
-      {/* Top band: rojo para Alta, azul para Media */}
-      <div className={`h-1 w-full ${isAlta ? "bg-red-500" : "bg-blue-400"}`} />
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col animate-rise">
+      <div className={`h-1.5 w-full ${isAlta ? "bg-gradient-to-r from-red-500 to-red-400" : "bg-gradient-to-r from-amber-500 to-amber-400"}`} />
 
       <div className="p-4 flex flex-col gap-3 flex-1">
-        {/* Header */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap mb-1.5">
               <span className="text-[10px] font-mono text-gray-300 bg-gray-50 px-1.5 py-0.5 rounded border border-gray-100">{card.id}</span>
-              <span className="text-[10px] font-medium bg-blue-50 text-blue-500 px-1.5 py-0.5 rounded border border-blue-100">{card.task}</span>
+              <span className="text-[10px] font-medium bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded border border-slate-200">{card.task}</span>
               <span className="text-[10px] font-medium bg-slate-50 text-slate-500 px-1.5 py-0.5 rounded border border-slate-100">{card.tool}</span>
             </div>
             <h3 className="text-[13px] font-semibold text-gray-900 leading-tight">{card.title}</h3>
@@ -176,28 +174,25 @@ function CardComponent({ card }: { card: SolutionCard }) {
           <span className={`flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold ${
             isAlta
               ? "bg-red-50 text-red-600 border border-red-200"
-              : "bg-blue-50 text-blue-600 border border-blue-100"
+              : "bg-amber-50 text-amber-700 border border-amber-200"
           }`}>
             {isAlta ? <AlertCircle size={9} /> : <AlertTriangle size={9} />}
             {card.priority}
           </span>
         </div>
 
-        {/* Problem */}
-        <p className="text-[12px] italic text-gray-400 border-l-2 border-gray-100 pl-2 leading-snug">{card.problem}</p>
+        <p className="text-[12px] italic text-slate-500 border-l-2 border-slate-200 pl-2 leading-snug">{card.problem}</p>
 
-        {/* Solutions */}
         <div className="flex flex-col gap-1.5">
           {card.solutions.map((sol, i) => (
             <div key={i} className="flex items-start gap-2 text-[12px] text-gray-700">
-              <ArrowRight size={11} className="text-blue-400 flex-shrink-0 mt-0.5" />
+              <ArrowRight size={11} className="text-blue-500 flex-shrink-0 mt-0.5" />
               <span>{sol}</span>
             </div>
           ))}
         </div>
 
-        {/* Criteria */}
-        <div className="mt-auto pt-2 border-t border-gray-100 flex items-center gap-1.5">
+        <div className="mt-auto pt-2 border-t border-slate-100 flex items-center gap-1.5">
           <Tag size={10} className="text-gray-300 flex-shrink-0" />
           <span className="text-[10px] text-gray-400">{card.criteria}</span>
         </div>
@@ -230,23 +225,28 @@ export function Tab2Soluciones({ platformFilter, severityFilter }: Tab2Props) {
   const showShared = filterCard(sharedCard);
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Column headers */}
-      <div className="grid grid-cols-2 gap-4">
-        <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-blue-100 bg-blue-50/60">
-          <div className="w-2 h-2 rounded-full bg-blue-900" />
-          <span className="text-[13px] font-semibold text-blue-900">freeCodeCamp</span>
-          <span className="ml-auto text-[11px] text-blue-500 bg-blue-100 px-1.5 py-0.5 rounded">{filteredFcc.length} soluciones</span>
+    <div className="flex flex-col gap-5 animate-fade">
+      <section className="rounded-2xl border border-slate-200 bg-gradient-to-r from-white via-slate-50 to-amber-50 px-5 py-4 animate-rise">
+        <h2 className="text-[19px] font-semibold text-slate-900 leading-tight">Plan de soluciones priorizado</h2>
+        <p className="text-[13px] text-slate-600 mt-1">
+          Cada tarjeta resume problema, propuesta de mejora y criterio heurístico/WCAG para implementación directa.
+        </p>
+      </section>
+
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-[#0A0A23]/10 bg-[#0A0A23]/5">
+          <div className="w-2.5 h-2.5 rounded-full bg-[#0A0A23]" />
+          <span className="text-[13px] font-semibold text-[#0A0A23]">freeCodeCamp</span>
+          <span className="ml-auto text-[11px] text-[#0A0A23] bg-[#99C9FF]/30 px-1.5 py-0.5 rounded">{filteredFcc.length} soluciones</span>
         </div>
-        <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-blue-200 bg-blue-50">
-          <div className="w-2 h-2 rounded-full bg-blue-500" />
-          <span className="text-[13px] font-semibold text-blue-700">Coursera</span>
-          <span className="ml-auto text-[11px] text-blue-500 bg-blue-100 px-1.5 py-0.5 rounded">{filteredCour.length} soluciones</span>
+        <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-orange-200 bg-orange-50/80">
+          <div className="w-2.5 h-2.5 rounded-full bg-orange-500" />
+          <span className="text-[13px] font-semibold text-orange-700">Coursera</span>
+          <span className="ml-auto text-[11px] text-orange-700 bg-orange-100 px-1.5 py-0.5 rounded">{filteredCour.length} soluciones</span>
         </div>
       </div>
 
-      {/* Cards grid */}
-      <div className="grid grid-cols-2 gap-4 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
         <div className="flex flex-col gap-4">
           {filteredFcc.length > 0
             ? filteredFcc.map((card) => <CardComponent key={card.id} card={card} />)
@@ -269,10 +269,9 @@ export function Tab2Soluciones({ platformFilter, severityFilter }: Tab2Props) {
         </div>
       </div>
 
-      {/* Shared card */}
       {showShared && (
         <div>
-          <div className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 mb-3">
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 mb-3">
             <div className="w-2 h-2 rounded-full bg-gray-400" />
             <span className="text-[13px] font-semibold text-gray-600">Problema compartido — Ambas plataformas</span>
           </div>

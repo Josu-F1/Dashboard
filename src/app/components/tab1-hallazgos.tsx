@@ -1,4 +1,4 @@
-import { AlertTriangle, AlertCircle, BarChart2, Eye } from "lucide-react";
+import { AlertTriangle, AlertCircle, BarChart2, Eye, Flame } from "lucide-react";
 
 type Platform = "Coursera" | "freeCodeCamp" | "Ambas";
 type Severity = "Alta" | "Media";
@@ -24,12 +24,11 @@ const problems: Problem[] = [
   { id: 8, platform: "Ambas", task: "T4 – Catálogo", problem: "Sin indicador \"Inscrito\" en tarjetas del catálogo. Usuario abre cada curso para verificar estado.", tool: "WAVE", severity: "Alta", frequency: "2/2" },
 ];
 
-// Paleta unificada: azules + grises. Rojo solo para Alta (señal crítica).
 function PlatformBadge({ platform }: { platform: Platform }) {
   const styles: Record<Platform, string> = {
-    Coursera:      "bg-blue-100 text-blue-700 border border-blue-200",
-    freeCodeCamp:  "bg-blue-900 text-blue-100 border border-blue-800",
-    Ambas:         "bg-gray-100 text-gray-500 border border-gray-200",
+    Coursera:      "bg-orange-50 text-orange-700 border border-orange-200",
+    freeCodeCamp:  "bg-[#0A0A23] text-[#99C9FF] border border-[#1a1a4a]",
+    Ambas:         "bg-gray-100 text-gray-600 border border-gray-200",
   };
   return (
     <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium whitespace-nowrap ${styles[platform]}`}>
@@ -41,11 +40,11 @@ function PlatformBadge({ platform }: { platform: Platform }) {
 function SeverityBadge({ severity }: { severity: Severity }) {
   const styles: Record<Severity, string> = {
     Alta:  "bg-red-50 text-red-700 border border-red-200",
-    Media: "bg-blue-50 text-blue-600 border border-blue-200",
+    Media: "bg-amber-50 text-amber-700 border border-amber-200",
   };
   const dots: Record<Severity, string> = {
     Alta:  "bg-red-500",
-    Media: "bg-blue-400",
+    Media: "bg-amber-500",
   };
   return (
     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold ${styles[severity]}`}>
@@ -65,7 +64,7 @@ interface KPICardProps {
 
 function KPICard({ icon, value, label, iconBg, valueColor = "text-gray-900" }: KPICardProps) {
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-4 flex items-center gap-4 shadow-sm flex-1 min-w-0">
+    <div className="kpi-card p-4 flex items-center gap-4 min-w-0 animate-rise">
       <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${iconBg}`}>
         {icon}
       </div>
@@ -94,9 +93,24 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
   });
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* KPI Cards */}
-      <div className="flex gap-4">
+    <div className="flex flex-col gap-5 animate-fade">
+      <section className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900 px-5 py-5 text-white animate-rise">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">
+            <Flame size={12} className="text-amber-300" />
+            Vista de hallazgos críticos
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">
+            {filtered.length} visibles de {problems.length}
+          </span>
+        </div>
+        <h2 className="mt-3 text-[20px] font-semibold leading-tight">Resumen de problemas por tarea y severidad</h2>
+        <p className="mt-1 text-[13px] text-blue-100/90 max-w-4xl">
+          Este panel concentra los incidentes detectados en búsqueda, formularios, inscripción y catálogo para comparar fricciones entre plataformas.
+        </p>
+      </section>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <KPICard
           icon={<BarChart2 size={18} className="text-blue-600" />}
           value={8}
@@ -115,28 +129,27 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
           icon={<AlertTriangle size={18} className="text-blue-400" />}
           value={3}
           label="Problemas moderados"
-          iconBg="bg-blue-50"
-          valueColor="text-blue-500"
+          iconBg="bg-amber-50"
+          valueColor="text-amber-600"
         />
         <KPICard
-          icon={<Eye size={18} className="text-slate-500" />}
+          icon={<Eye size={18} className="text-orange-500" />}
           value={11}
           label="Alertas de contraste (Coursera)"
-          iconBg="bg-slate-100"
-          valueColor="text-slate-600"
+          iconBg="bg-orange-50"
+          valueColor="text-orange-600"
         />
       </div>
 
-      {/* Table */}
-      <div className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
-        <div className="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden animate-rise delay-1">
+        <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <h2 className="text-[14px] font-semibold text-gray-800">Problemas detectados</h2>
           <span className="text-[11px] text-gray-400">{filtered.length} de {problems.length} hallazgos</span>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto soft-scrollbar">
           <table className="w-full text-[13px]">
             <thead>
-              <tr className="bg-gray-50 border-b border-gray-100">
+              <tr className="bg-slate-50 border-b border-slate-100">
                 <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wide w-8">#</th>
                 <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Plataforma</th>
                 <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Tarea</th>
@@ -150,9 +163,9 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
               {filtered.map((row, i) => (
                 <tr
                   key={row.id}
-                  className={`group border-b border-gray-100 transition-colors hover:bg-blue-50/50 ${
+                  className={`group border-b border-slate-100 transition-colors hover:bg-blue-50/40 ${
                     i % 2 === 0 ? "bg-white" : "bg-gray-50/40"
-                  } ${row.severity === "Alta" ? "border-l-[3px] border-l-red-300" : "border-l-[3px] border-l-blue-200"}`}
+                  } ${row.severity === "Alta" ? "border-l-[3px] border-l-red-300" : "border-l-[3px] border-l-amber-300"}`}
                 >
                   <td className="px-4 py-3 text-gray-300 font-mono text-[11px]">{row.id}</td>
                   <td className="px-4 py-3"><PlatformBadge platform={row.platform} /></td>
@@ -169,7 +182,7 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-gray-300 text-[13px]">
+                  <td colSpan={7} className="px-4 py-9 text-center text-gray-400 text-[13px]">
                     No hay hallazgos para los filtros seleccionados.
                   </td>
                 </tr>

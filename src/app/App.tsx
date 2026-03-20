@@ -1,5 +1,14 @@
-import { useState } from "react";
-import { LayoutDashboard, Lightbulb, BarChart2, ChevronRight, Filter } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  LayoutDashboard,
+  Lightbulb,
+  BarChart2,
+  ChevronRight,
+  Filter,
+  Sparkles,
+  ShieldCheck,
+  FolderKanban,
+} from "lucide-react";
 import { Tab1Hallazgos } from "./components/tab1-hallazgos";
 import { Tab2Soluciones } from "./components/tab2-soluciones";
 import { Tab3Conclusion } from "./components/tab3-conclusion";
@@ -8,216 +17,219 @@ type TabId = "hallazgos" | "soluciones" | "conclusion";
 type PlatformFilter = "all" | "freeCodeCamp" | "Coursera";
 type SeverityFilter = "all" | "Alta" | "Media";
 
-const tabs: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: "hallazgos", label: "Hallazgos", icon: <LayoutDashboard size={14} /> },
-  { id: "soluciones", label: "Plan de Soluciones", icon: <Lightbulb size={14} /> },
-  { id: "conclusion", label: "Conclusión", icon: <BarChart2 size={14} /> },
+const tabs: { id: TabId; label: string; detail: string; icon: ReactNode }[] = [
+  { id: "hallazgos", label: "Hallazgos", detail: "Métricas y problemas detectados", icon: <LayoutDashboard size={14} /> },
+  { id: "soluciones", label: "Plan de Soluciones", detail: "Acciones priorizadas por plataforma", icon: <Lightbulb size={14} /> },
+  { id: "conclusion", label: "Conclusión", detail: "Veredicto y roadmap de impacto", icon: <BarChart2 size={14} /> },
 ];
+
+const platformOptions: { value: PlatformFilter; label: string }[] = [
+  { value: "all", label: "Todas las plataformas" },
+  { value: "freeCodeCamp", label: "Solo freeCodeCamp" },
+  { value: "Coursera", label: "Solo Coursera" },
+];
+
+const severityOptions: { value: SeverityFilter; label: string; dot: string }[] = [
+  { value: "all", label: "Todas", dot: "bg-slate-400" },
+  { value: "Alta", label: "Severidad Alta", dot: "bg-red-500" },
+  { value: "Media", label: "Severidad Media", dot: "bg-amber-500" },
+];
+
+function CheckMark({ active }: { active: boolean }) {
+  if (!active) {
+    return <span className="w-3.5 h-3.5 rounded border border-slate-300 bg-white" />;
+  }
+
+  return (
+    <span className="w-3.5 h-3.5 rounded border border-blue-500 bg-blue-500 flex items-center justify-center">
+      <svg width="8" height="6" viewBox="0 0 8 6" fill="none" aria-hidden="true">
+        <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>("hallazgos");
   const [platformFilter, setPlatformFilter] = useState<PlatformFilter>("all");
   const [severityFilter, setSeverityFilter] = useState<SeverityFilter>("all");
+  const contentRef = useRef<HTMLDivElement | null>(null);
+
+  const activeMeta = useMemo(() => tabs.find((t) => t.id === activeTab), [activeTab]);
+
+  useEffect(() => {
+    if (!contentRef.current) {
+      return;
+    }
+
+    contentRef.current.scrollTo({ top: 0, behavior: "auto" });
+  }, [activeTab]);
 
   return (
-    <div
-      className="flex flex-col min-h-screen"
-      style={{ fontFamily: "'IBM Plex Sans', sans-serif", background: "#F8F9FA" }}
-    >
-      {/* HEADER */}
-      <header
-        className="flex-shrink-0 flex items-center gap-3 px-6 py-3.5 border-b border-slate-700"
-        style={{ background: "#1E293B" }}
-      >
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded bg-blue-500 flex items-center justify-center flex-shrink-0">
-            <BarChart2 size={15} className="text-white" />
-          </div>
-          <div>
-            <div className="text-white text-[14px] font-semibold leading-tight">
-              Usability Audit Dashboard · freeCodeCamp vs Coursera
+    <div className="dashboard-shell text-slate-900">
+      <header className="mx-4 mt-4 glass-panel overflow-hidden animate-fade">
+        <div className="px-5 py-4 md:px-6 md:py-5 border-b border-white/70 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/25 backdrop-blur flex items-center justify-center flex-shrink-0">
+                <FolderKanban size={18} className="text-white" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-white text-[16px] md:text-[18px] font-semibold leading-tight tracking-tight">
+                  Usability Audit Dashboard · freeCodeCamp vs Coursera
+                </div>
+                <div className="text-blue-100/85 text-[12px] mt-1">
+                  IHC Nivel 6 · Evaluación con WAVE + Lighthouse
+                </div>
+              </div>
             </div>
-            <div className="text-slate-400 text-[11px] leading-tight">
-              IHC · Nivel 6 · Herramientas: WAVE + Lighthouse
+
+            <div className="lg:ml-auto flex flex-wrap items-center gap-2 text-[11px]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/25 text-blue-50 bg-white/10">
+                <Sparkles size={12} />
+                Dashboard de auditoría UX
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/25 text-blue-50 bg-white/10">
+                <ShieldCheck size={12} />
+                Objetivo WCAG 2.1 AA
+              </span>
             </div>
           </div>
         </div>
-        <div className="ml-auto flex items-center gap-2">
-          <span className="text-[10px] text-slate-400 bg-slate-700 px-2 py-1 rounded border border-slate-600">
-            Saimol Steph Jimenez Chango
-          </span>
-          <span className="text-[10px] text-slate-400 bg-slate-700 px-2 py-1 rounded border border-slate-600">
-            Docente: Ing. José Ruben Caiza Caizabuano, Mg.
-          </span>
+
+        <div className="px-5 py-3 md:px-6 bg-white/85 border-b border-slate-200/80 text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
+          <span className="px-2 py-1 rounded-md border border-slate-200 bg-white">Estudiante: Saimol Steph Jimenez Chango</span>
+          <span className="px-2 py-1 rounded-md border border-slate-200 bg-white">Docente: Ing. Jose Ruben Caiza Caizabuano, Mg.</span>
+          <span className="px-2 py-1 rounded-md border border-slate-200 bg-amber-50 text-amber-700">Proyecto de comparación de usabilidad</span>
         </div>
       </header>
 
-      <div className="flex flex-1 overflow-hidden">
-        {/* SIDEBAR */}
-        <aside
-          className="flex-shrink-0 flex flex-col gap-6 py-5 px-4 border-r border-slate-700 overflow-y-auto"
-          style={{ width: 210, background: "#111827" }}
-        >
-          {/* Nav tabs in sidebar */}
-          <div>
-            <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-2 px-1">Navegación</div>
-            <div className="flex flex-col gap-0.5">
+      <div className="p-4 pt-4 pb-5 flex flex-col lg:flex-row gap-4 min-h-[calc(100vh-152px)]">
+        <aside className="glass-panel w-full lg:w-[270px] p-4 flex lg:flex-col gap-4 overflow-auto soft-scrollbar animate-rise">
+          <div className="min-w-[220px] flex-1">
+            <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold mb-2">Navegación</div>
+            <div className="space-y-2">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2.5 px-2.5 py-2 rounded text-[12px] font-medium w-full text-left transition-colors ${
+                  className={`w-full rounded-xl border px-3 py-2.5 text-left transition-all ${
                     activeTab === tab.id
-                      ? "bg-blue-600 text-white"
-                      : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                      ? "border-blue-300 bg-blue-50/90 shadow-sm"
+                      : "border-slate-200 bg-white hover:border-slate-300"
                   }`}
                 >
-                  {tab.icon}
-                  {tab.label}
-                  {activeTab === tab.id && <ChevronRight size={12} className="ml-auto" />}
+                  <div className="flex items-center gap-2 text-[12px] font-semibold text-slate-800">
+                    {tab.icon}
+                    <span>{tab.label}</span>
+                    {activeTab === tab.id && <ChevronRight size={12} className="ml-auto text-blue-500" />}
+                  </div>
+                  <div className="mt-1 text-[11px] text-slate-500">{tab.detail}</div>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Platform filter */}
-          <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-2 px-1">
-              <Filter size={9} />
+          <div className="min-w-[220px] flex-1">
+            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold mb-2">
+              <Filter size={11} />
               Plataforma
             </div>
-            <div className="flex flex-col gap-0.5">
-              {[
-                { value: "all", label: "Todas las plataformas" },
-                { value: "freeCodeCamp", label: "Solo freeCodeCamp" },
-                { value: "Coursera", label: "Solo Coursera" },
-              ].map((opt) => (
+            <div className="space-y-1.5">
+              {platformOptions.map((option) => (
                 <button
-                  key={opt.value}
-                  onClick={() => setPlatformFilter(opt.value as PlatformFilter)}
-                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded text-[12px] w-full text-left transition-colors ${
-                    platformFilter === opt.value
-                      ? "text-slate-100 bg-slate-700"
-                      : "text-slate-400 hover:text-slate-300 hover:bg-slate-800/60"
-                  }`}
+                  key={option.value}
+                  onClick={() => setPlatformFilter(option.value)}
+                  className={`filter-item ${platformFilter === option.value ? "is-active" : ""}`}
                 >
-                  <span
-                    className={`w-3 h-3 rounded-sm border flex-shrink-0 flex items-center justify-center transition-colors ${
-                      platformFilter === opt.value
-                        ? "bg-blue-500 border-blue-500"
-                        : "border-slate-600 bg-transparent"
-                    }`}
-                  >
-                    {platformFilter === opt.value && (
-                      <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
-                        <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    )}
+                  <span className="inline-flex items-center gap-2">
+                    <CheckMark active={platformFilter === option.value} />
+                    {option.label}
                   </span>
-                  {opt.label}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Divider */}
-          <div className="border-t border-slate-700 -mx-4" />
-
-          {/* Severity filter */}
-          <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 uppercase tracking-widest mb-2 px-1">
-              <Filter size={9} />
+          <div className="min-w-[220px] flex-1">
+            <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold mb-2">
+              <Filter size={11} />
               Severidad
             </div>
-            <div className="flex flex-col gap-0.5">
-              {[
-                { value: "all", label: "Todas", dot: "bg-slate-500" },
-                { value: "Alta", label: "Severidad Alta", dot: "bg-red-500" },
-                { value: "Media", label: "Severidad Media", dot: "bg-blue-400" },
-              ].map((opt) => (
+            <div className="space-y-1.5">
+              {severityOptions.map((option) => (
                 <button
-                  key={opt.value}
-                  onClick={() => setSeverityFilter(opt.value as SeverityFilter)}
-                  className={`flex items-center gap-2 px-2.5 py-1.5 rounded text-[12px] w-full text-left transition-colors ${
-                    severityFilter === opt.value
-                      ? "text-slate-100 bg-slate-700"
-                      : "text-slate-400 hover:text-slate-300 hover:bg-slate-800/60"
-                  }`}
+                  key={option.value}
+                  onClick={() => setSeverityFilter(option.value)}
+                  className={`filter-item ${severityFilter === option.value ? "is-active" : ""}`}
                 >
-                  <span className={`w-2 h-2 rounded-full flex-shrink-0 ${opt.dot}`} />
-                  {opt.label}
+                  <span className="inline-flex items-center gap-2">
+                    <span className={`w-2 h-2 rounded-full ${option.dot}`} />
+                    {option.label}
+                  </span>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Bottom info */}
-          <div className="mt-auto">
-            <div className="rounded border border-slate-700 bg-slate-800/50 px-3 py-2.5">
-              <div className="text-[10px] text-slate-500 leading-relaxed">
-                <div className="font-semibold text-slate-400 mb-1">Herramientas</div>
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                    <span>WAVE Accessibility</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-300" />
-                    <span>Google Lighthouse</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-                    <span>WCAG 2.1 Nivel AA</span>
-                  </div>
+          <div className="min-w-[220px] lg:mt-auto">
+            <div className="rounded-xl border border-slate-200 bg-white p-3">
+              <div className="text-[10px] uppercase tracking-[0.14em] text-slate-400 font-semibold mb-2">Stack de evaluación</div>
+              <div className="space-y-1 text-[11px] text-slate-600">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-blue-500" />
+                  WAVE Accessibility
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  Lighthouse Benchmarks
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-slate-500" />
+                  WCAG 2.1 Nivel AA
                 </div>
               </div>
             </div>
           </div>
         </aside>
 
-        {/* MAIN CONTENT */}
-        <main className="flex-1 overflow-y-auto">
-          {/* Tab bar */}
-          <div className="border-b border-gray-200 bg-white px-6 flex items-center gap-1 sticky top-0 z-10 shadow-sm">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 px-4 py-3 text-[12px] font-medium border-b-2 transition-colors ${
-                  activeTab === tab.id
-                    ? "border-blue-600 text-blue-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            ))}
-          </div>
+        <main className="glass-panel flex-1 flex flex-col min-h-0 overflow-hidden animate-rise delay-1">
+          <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 py-4 md:px-6">
+            <div className="flex flex-wrap gap-2">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`tab-pill inline-flex items-center gap-1.5 ${activeTab === tab.id ? "is-active" : ""}`}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              ))}
+            </div>
 
-          {/* Content area */}
-          <div className="p-6">
-            {/* Breadcrumb */}
-            <div className="flex items-center gap-1.5 text-[11px] text-gray-400 mb-5">
-              <span>Audit Dashboard</span>
-              <ChevronRight size={10} />
-              <span className="text-gray-600 font-medium">{tabs.find((t) => t.id === activeTab)?.label}</span>
+            <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+              <span className="text-slate-400">Audit Dashboard</span>
+              <ChevronRight size={11} />
+              <span className="font-semibold text-slate-700">{activeMeta?.label}</span>
               {platformFilter !== "all" && (
                 <>
-                  <ChevronRight size={10} />
-                  <span className="text-blue-500">{platformFilter}</span>
+                  <ChevronRight size={11} />
+                  <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">{platformFilter}</span>
                 </>
               )}
               {severityFilter !== "all" && (
                 <>
-                  <ChevronRight size={10} />
-                  <span className={severityFilter === "Alta" ? "text-red-500" : "text-blue-500"}>
+                  <ChevronRight size={11} />
+                  <span className={`px-1.5 py-0.5 rounded border ${severityFilter === "Alta" ? "bg-red-50 text-red-700 border-red-200" : "bg-amber-50 text-amber-700 border-amber-200"}`}>
                     {severityFilter}
                   </span>
                 </>
               )}
             </div>
+          </div>
 
+          <div ref={contentRef} className="flex-1 overflow-y-auto soft-scrollbar p-4 md:p-6">
             {activeTab === "hallazgos" && (
               <Tab1Hallazgos platformFilter={platformFilter} severityFilter={severityFilter} />
             )}
