@@ -215,8 +215,7 @@ export function Tab2Soluciones({ platformFilter, severityFilter }: Tab2Props) {
       platformFilter === "all" ||
       (platformFilter === "freeCodeCamp" && (card.platform === "freeCodeCamp" || card.platform === "Ambas")) ||
       (platformFilter === "Coursera" && (card.platform === "Coursera" || card.platform === "Ambas"));
-    const matchSeverity =
-      severityFilter === "all" || card.priority === severityFilter;
+    const matchSeverity = severityFilter === "all" || card.priority === severityFilter;
     return matchPlatform && matchSeverity;
   };
 
@@ -225,7 +224,7 @@ export function Tab2Soluciones({ platformFilter, severityFilter }: Tab2Props) {
   const showShared = filterCard(sharedCard);
 
   return (
-    <div className="flex flex-col gap-5 animate-fade">
+    <div className="flex flex-col gap-6">
       <section className="rounded-2xl border border-slate-200 bg-gradient-to-r from-white via-slate-50 to-amber-50 px-5 py-4 animate-rise">
         <h2 className="text-[19px] font-semibold text-slate-900 leading-tight">Plan de soluciones priorizado</h2>
         <p className="text-[13px] text-slate-600 mt-1">
@@ -254,9 +253,9 @@ export function Tab2Soluciones({ platformFilter, severityFilter }: Tab2Props) {
               <div className="bg-gray-50 border border-dashed border-gray-200 rounded-lg p-6 text-center text-[12px] text-gray-300">
                 Sin resultados para el filtro seleccionado.
               </div>
-            )
-          }
+            )}
         </div>
+
         <div className="flex flex-col gap-4">
           {filteredCour.length > 0
             ? filteredCour.map((card) => <CardComponent key={card.id} card={card} />)
@@ -264,14 +263,13 @@ export function Tab2Soluciones({ platformFilter, severityFilter }: Tab2Props) {
               <div className="bg-gray-50 border border-dashed border-gray-200 rounded-lg p-6 text-center text-[12px] text-gray-300">
                 Sin resultados para el filtro seleccionado.
               </div>
-            )
-          }
+            )}
         </div>
       </div>
 
       {showShared && (
-        <div>
-          <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 mb-3">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50/50 p-3">
+          <div className="flex items-center gap-2 px-2 py-1.5 rounded-lg border border-slate-200 bg-white mb-3">
             <div className="w-2 h-2 rounded-full bg-gray-400" />
             <span className="text-[13px] font-semibold text-gray-600">Problema compartido — Ambas plataformas</span>
           </div>

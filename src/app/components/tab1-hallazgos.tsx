@@ -26,9 +26,9 @@ const problems: Problem[] = [
 
 function PlatformBadge({ platform }: { platform: Platform }) {
   const styles: Record<Platform, string> = {
-    Coursera:      "bg-orange-50 text-orange-700 border border-orange-200",
-    freeCodeCamp:  "bg-[#0A0A23] text-[#99C9FF] border border-[#1a1a4a]",
-    Ambas:         "bg-gray-100 text-gray-600 border border-gray-200",
+    Coursera: "bg-orange-50 text-orange-700 border border-orange-200",
+    freeCodeCamp: "bg-[#0A0A23] text-[#99C9FF] border border-[#1a1a4a]",
+    Ambas: "bg-gray-100 text-gray-600 border border-gray-200",
   };
   return (
     <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium whitespace-nowrap ${styles[platform]}`}>
@@ -39,13 +39,14 @@ function PlatformBadge({ platform }: { platform: Platform }) {
 
 function SeverityBadge({ severity }: { severity: Severity }) {
   const styles: Record<Severity, string> = {
-    Alta:  "bg-red-50 text-red-700 border border-red-200",
+    Alta: "bg-red-50 text-red-700 border border-red-200",
     Media: "bg-amber-50 text-amber-700 border border-amber-200",
   };
   const dots: Record<Severity, string> = {
-    Alta:  "bg-red-500",
+    Alta: "bg-red-500",
     Media: "bg-amber-500",
   };
+
   return (
     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold ${styles[severity]}`}>
       <span className={`w-1.5 h-1.5 rounded-full ${dots[severity]}`} />
@@ -87,13 +88,12 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
       platformFilter === "all" ||
       (platformFilter === "freeCodeCamp" && (p.platform === "freeCodeCamp" || p.platform === "Ambas")) ||
       (platformFilter === "Coursera" && (p.platform === "Coursera" || p.platform === "Ambas"));
-    const matchSeverity =
-      severityFilter === "all" || p.severity === severityFilter;
+    const matchSeverity = severityFilter === "all" || p.severity === severityFilter;
     return matchPlatform && matchSeverity;
   });
 
   return (
-    <div className="flex flex-col gap-5 animate-fade">
+    <div className="flex flex-col gap-6">
       <section className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900 px-5 py-5 text-white animate-rise">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">
@@ -126,7 +126,7 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
           valueColor="text-red-600"
         />
         <KPICard
-          icon={<AlertTriangle size={18} className="text-blue-400" />}
+          icon={<AlertTriangle size={18} className="text-amber-500" />}
           value={3}
           label="Problemas moderados"
           iconBg="bg-amber-50"
@@ -146,9 +146,10 @@ export function Tab1Hallazgos({ platformFilter, severityFilter }: Tab1Props) {
           <h2 className="text-[14px] font-semibold text-gray-800">Problemas detectados</h2>
           <span className="text-[11px] text-gray-400">{filtered.length} de {problems.length} hallazgos</span>
         </div>
-        <div className="overflow-x-auto soft-scrollbar">
+
+        <div className="overflow-auto soft-scrollbar max-h-[540px]">
           <table className="w-full text-[13px]">
-            <thead>
+            <thead className="sticky top-0 z-10">
               <tr className="bg-slate-50 border-b border-slate-100">
                 <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wide w-8">#</th>
                 <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Plataforma</th>

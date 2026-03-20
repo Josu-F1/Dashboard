@@ -6,8 +6,8 @@ import {
   XCircle,
   Info,
   Star,
-  ChevronLeft,
-  ChevronRight,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 
 interface ScoreMetric {
@@ -71,30 +71,6 @@ const platforms: PlatformScore[] = [
   },
 ];
 
-function StarRating({ rating, max }: { rating: number; max: number }) {
-  return (
-    <div className="flex gap-0.5">
-      {Array.from({ length: max }).map((_, i) => {
-        const filled = i < Math.floor(rating);
-        const half = !filled && i < rating;
-        return (
-          <Star
-            key={i}
-            size={14}
-            className={
-              filled
-                ? "text-amber-500 fill-amber-500"
-                : half
-                  ? "text-amber-300 fill-amber-100"
-                  : "text-gray-200"
-            }
-          />
-        );
-      })}
-    </div>
-  );
-}
-
 const comparisonRows = [
   { dimension: "Eficiencia en búsqueda", fcc: { text: "Dropdown directo, 0 clics extra", good: true }, cou: { text: "+2 clics, página intermedia", good: false } },
   { dimension: "Prevención de errores", fcc: { text: "Placeholder descriptivo", good: true }, cou: { text: "Placeholder genérico, falsa expectativa", good: false } },
@@ -129,6 +105,30 @@ const zoneColors: Record<string, string> = {
   plan: "#334155",
   fill: "#94A3B8",
 };
+
+function StarRating({ rating, max }: { rating: number; max: number }) {
+  return (
+    <div className="flex gap-0.5">
+      {Array.from({ length: max }).map((_, i) => {
+        const filled = i < Math.floor(rating);
+        const half = !filled && i < rating;
+        return (
+          <Star
+            key={i}
+            size={14}
+            className={
+              filled
+                ? "text-amber-500 fill-amber-500"
+                : half
+                  ? "text-amber-300 fill-amber-100"
+                  : "text-gray-200"
+            }
+          />
+        );
+      })}
+    </div>
+  );
+}
 
 function PriorityMatrix() {
   return (
@@ -201,96 +201,65 @@ function PriorityMatrix() {
           })}
         </svg>
       </div>
-
-      <div className="flex gap-5 mt-2 flex-wrap">
-        {[
-          { color: "#1D4ED8", label: "Alto impacto + Bajo esfuerzo (Do First)" },
-          { color: "#334155", label: "Alto impacto + Alto esfuerzo (Planificar)" },
-          { color: "#94A3B8", label: "Bajo impacto + Bajo esfuerzo (Fill-in)" },
-        ].map((l) => (
-          <div key={l.label} className="flex items-center gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full" style={{ background: l.color }} />
-            <span className="text-[10px] text-gray-400">{l.label}</span>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }
 
+function SectionHeader({
+  title,
+  open,
+  onToggle,
+}: {
+  title: string;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      onClick={onToggle}
+      className="w-full flex items-center justify-between px-4 py-3 text-left bg-slate-50 border-b border-slate-200 rounded-t-2xl"
+    >
+      <span className="text-[13px] font-semibold text-slate-800">{title}</span>
+      <span className="text-slate-500">{open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}</span>
+    </button>
+  );
+}
+
 export function Tab3Conclusion() {
-  const pages = [
-    { id: "resumen", label: "Resumen" },
-    { id: "comparativa", label: "Comparativa" },
-    { id: "prioridades", label: "Prioridades" },
-  ] as const;
-
-  const [activePage, setActivePage] = useState(0);
-
-  const goPrev = () => setActivePage((prev) => Math.max(prev - 1, 0));
-  const goNext = () => setActivePage((prev) => Math.min(prev + 1, pages.length - 1));
+  const [openScore, setOpenScore] = useState(true);
+  const [openTable, setOpenTable] = useState(false);
+  const [openMatrix, setOpenMatrix] = useState(false);
+  const [openNarrative, setOpenNarrative] = useState(true);
 
   return (
-    <div className="flex flex-col gap-5 animate-fade">
-      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          {pages.map((page, index) => (
-            <button
-              key={page.id}
-              onClick={() => setActivePage(index)}
-              className={`px-3 py-1.5 rounded-full text-[12px] border transition-colors ${
-                activePage === index
-                  ? "bg-blue-600 border-blue-600 text-white"
-                  : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300"
-              }`}
-            >
-              {index + 1}. {page.label}
-            </button>
-          ))}
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <div className="rounded-2xl px-5 py-4 flex items-center gap-4 shadow-sm bg-gradient-to-r from-slate-800 via-blue-900 to-blue-700">
+          <Trophy size={26} className="flex-shrink-0 text-blue-100" />
+          <div>
+            <div className="text-[15px] font-bold text-white leading-snug">
+              freeCodeCamp presenta MEJOR nivel de usabilidad general
+            </div>
+            <div className="text-[12px] text-blue-100 mt-0.5">
+              Eficiencia · Minimalismo · Sin barreras de pago · Menor carga cognitiva
+            </div>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={goPrev}
-            disabled={activePage === 0}
-            className="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed hover:border-slate-300"
-          >
-            <span className="inline-flex items-center gap-1 text-[12px]"><ChevronLeft size={12} /> Anterior</span>
-          </button>
-          <button
-            onClick={goNext}
-            disabled={activePage === pages.length - 1}
-            className="px-2.5 py-1.5 rounded-lg border border-blue-200 bg-blue-50 text-blue-700 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-100"
-          >
-            <span className="inline-flex items-center gap-1 text-[12px]">Siguiente <ChevronRight size={12} /></span>
-          </button>
+
+        <div className="rounded-2xl bg-amber-50 border border-amber-200 px-5 py-3 flex items-center gap-3">
+          <AlertTriangle size={16} className="flex-shrink-0 text-amber-600" />
+          <div className="text-[12px] text-amber-800">
+            <span className="font-semibold">Ambas plataformas</span> comparten una debilidad crítica: ausencia de indicadores de estado "Inscrito" en el catálogo
+          </div>
         </div>
       </div>
 
-      {activePage === 0 && (
-        <>
-          <div className="flex flex-col gap-2">
-            <div className="rounded-2xl px-5 py-4 flex items-center gap-4 shadow-sm bg-gradient-to-r from-slate-800 via-blue-900 to-blue-700">
-              <Trophy size={26} className="flex-shrink-0 text-blue-100" />
-              <div>
-                <div className="text-[15px] font-bold text-white leading-snug">
-                  freeCodeCamp presenta MEJOR nivel de usabilidad general
-                </div>
-                <div className="text-[12px] text-blue-100 mt-0.5">
-                  Eficiencia · Minimalismo · Sin barreras de pago · Menor carga cognitiva
-                </div>
-              </div>
-            </div>
-            <div className="rounded-2xl bg-amber-50 border border-amber-200 px-5 py-3 flex items-center gap-3">
-              <AlertTriangle size={16} className="flex-shrink-0 text-amber-600" />
-              <div className="text-[12px] text-amber-800">
-                <span className="font-semibold">Ambas plataformas</span> comparten una debilidad crítica: ausencia de indicadores de estado "Inscrito" en el catálogo
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+        <SectionHeader title="Scorecard comparativo" open={openScore} onToggle={() => setOpenScore((v) => !v)} />
+        {openScore && (
+          <div className="p-4 grid grid-cols-1 xl:grid-cols-2 gap-4">
             {platforms.map((p) => (
-              <div key={p.name} className={`bg-white rounded-2xl border-2 ${p.borderColor} shadow-sm overflow-hidden animate-rise`}>
+              <div key={p.name} className={`bg-white rounded-2xl border-2 ${p.borderColor} shadow-sm overflow-hidden`}>
                 <div className={`px-4 py-2.5 border-b border-gray-100 ${p.headerBg}`}>
                   <span className={`text-[14px] font-bold ${p.nameColor}`}>{p.name}</span>
                 </div>
@@ -344,25 +313,19 @@ export function Tab3Conclusion() {
               </div>
             ))}
           </div>
-        </>
-      )}
+        )}
+      </div>
 
-      {activePage === 1 && (
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden animate-rise">
-          <div className="px-5 py-3 border-b border-gray-100">
-            <h3 className="text-[14px] font-semibold text-gray-800">Tabla comparativa por dimensión</h3>
-          </div>
-          <div className="overflow-x-auto soft-scrollbar">
+      <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+        <SectionHeader title="Tabla comparativa por dimensión" open={openTable} onToggle={() => setOpenTable((v) => !v)} />
+        {openTable && (
+          <div className="overflow-x-auto soft-scrollbar max-h-[460px]">
             <table className="w-full text-[12px]">
-              <thead>
+              <thead className="sticky top-0 z-10">
                 <tr className="bg-gray-50 border-b border-gray-100">
                   <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wide w-1/4">Dimensión</th>
-                  <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-blue-800 uppercase tracking-wide w-[38%]">
-                    freeCodeCamp
-                  </th>
-                  <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-blue-700 uppercase tracking-wide w-[38%]">
-                    Coursera
-                  </th>
+                  <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-blue-800 uppercase tracking-wide w-[38%]">freeCodeCamp</th>
+                  <th className="px-4 py-2.5 text-left text-[11px] font-semibold text-blue-700 uppercase tracking-wide w-[38%]">Coursera</th>
                 </tr>
               </thead>
               <tbody>
@@ -371,17 +334,13 @@ export function Tab3Conclusion() {
                     <td className="px-4 py-3 text-gray-700 font-medium text-[12px]">{row.dimension}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-1.5">
-                        {row.fcc.good
-                          ? <CheckCircle2 size={13} className="text-blue-600 flex-shrink-0 mt-0.5" />
-                          : <XCircle size={13} className="text-red-400 flex-shrink-0 mt-0.5" />}
+                        {row.fcc.good ? <CheckCircle2 size={13} className="text-blue-600 flex-shrink-0 mt-0.5" /> : <XCircle size={13} className="text-red-400 flex-shrink-0 mt-0.5" />}
                         <span className={row.fcc.good ? "text-gray-700" : "text-red-500"}>{row.fcc.text}</span>
                       </div>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-1.5">
-                        {row.cou.good
-                          ? <CheckCircle2 size={13} className="text-blue-600 flex-shrink-0 mt-0.5" />
-                          : <XCircle size={13} className="text-red-400 flex-shrink-0 mt-0.5" />}
+                        {row.cou.good ? <CheckCircle2 size={13} className="text-blue-600 flex-shrink-0 mt-0.5" /> : <XCircle size={13} className="text-red-400 flex-shrink-0 mt-0.5" />}
                         <span className={row.cou.good ? "text-gray-700" : "text-red-500"}>{row.cou.text}</span>
                       </div>
                     </td>
@@ -390,15 +349,22 @@ export function Tab3Conclusion() {
               </tbody>
             </table>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      {activePage === 2 && (
-        <>
-          <PriorityMatrix />
+      <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white">
+        <SectionHeader title="Matriz de prioridades" open={openMatrix} onToggle={() => setOpenMatrix((v) => !v)} />
+        {openMatrix && (
+          <div className="p-4">
+            <PriorityMatrix />
+          </div>
+        )}
+      </div>
 
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 animate-rise delay-1">
-            <div className="text-[11px] font-semibold text-amber-700 uppercase tracking-wider mb-3">Conclusión narrativa</div>
+      <div className="border border-amber-200 rounded-2xl overflow-hidden bg-amber-50/70">
+        <SectionHeader title="Conclusión narrativa" open={openNarrative} onToggle={() => setOpenNarrative((v) => !v)} />
+        {openNarrative && (
+          <div className="p-5">
             <div className="text-[13px] text-gray-700 leading-relaxed space-y-3">
               <p>
                 Con base en la inspección heurística y validación con WAVE, <span className="font-semibold text-gray-900">freeCodeCamp supera a Coursera</span> en eficiencia,
@@ -415,6 +381,7 @@ export function Tab3Conclusion() {
                 (Visibilidad del estado del sistema).
               </p>
             </div>
+
             <div className="mt-4 pt-3 border-t border-amber-200 flex items-center gap-2">
               <Info size={11} className="text-amber-500 flex-shrink-0" />
               <span className="text-[10px] text-amber-700">
@@ -422,11 +389,7 @@ export function Tab3Conclusion() {
               </span>
             </div>
           </div>
-        </>
-      )}
-
-      <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-        Página {activePage + 1} de {pages.length} · Usa los botones Anterior/Siguiente para recorrer Conclusión sin hacer scroll largo.
+        )}
       </div>
     </div>
   );

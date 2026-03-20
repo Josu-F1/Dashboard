@@ -46,6 +46,7 @@ body {
 .soft-scrollbar {
 	scrollbar-width: thin;
 	scrollbar-color: #cbd5e1 transparent;
+	scrollbar-gutter: stable both-edges;
 }
 
 .soft-scrollbar::-webkit-scrollbar {
@@ -56,6 +57,10 @@ body {
 .soft-scrollbar::-webkit-scrollbar-thumb {
 	background: #cbd5e1;
 	border-radius: 999px;
+}
+
+.stable-scroll {
+	scrollbar-gutter: stable both-edges;
 }
 
 .tab-pill {

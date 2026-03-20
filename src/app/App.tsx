@@ -67,7 +67,7 @@ export default function App() {
 
   return (
     <div className="dashboard-shell text-slate-900">
-      <header className="mx-4 mt-4 glass-panel overflow-hidden animate-fade">
+      <header className="mx-4 mt-4 glass-panel overflow-hidden">
         <div className="px-5 py-4 md:px-6 md:py-5 border-b border-white/70 bg-gradient-to-r from-slate-900 via-slate-800 to-blue-900">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             <div className="flex items-center gap-3 min-w-0">
@@ -98,14 +98,14 @@ export default function App() {
         </div>
 
         <div className="px-5 py-3 md:px-6 bg-white/85 border-b border-slate-200/80 text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
-          <span className="px-2 py-1 rounded-md border border-slate-200 bg-white">Estudiante: Saimol Steph Jimenez Chango</span>
+          <span className="px-2 py-1 rounded-md border border-slate-200 bg-white">Grupo 6</span>
           <span className="px-2 py-1 rounded-md border border-slate-200 bg-white">Docente: Ing. Jose Ruben Caiza Caizabuano, Mg.</span>
           <span className="px-2 py-1 rounded-md border border-slate-200 bg-amber-50 text-amber-700">Proyecto de comparación de usabilidad</span>
         </div>
       </header>
 
-      <div className="p-4 pt-4 pb-5 flex flex-col lg:flex-row gap-4 min-h-[calc(100vh-152px)]">
-        <aside className="glass-panel w-full lg:w-[270px] p-4 flex lg:flex-col gap-4 overflow-auto soft-scrollbar animate-rise">
+      <div className="p-4 pt-4 pb-5 flex flex-col lg:flex-row lg:items-stretch gap-4 min-h-[calc(100vh-152px)]">
+        <aside className="glass-panel w-full lg:w-[270px] lg:h-[calc(100vh-172px)] p-4 flex lg:flex-col gap-4 overflow-auto soft-scrollbar stable-scroll">
           <div className="min-w-[220px] flex-1">
             <div className="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-semibold mb-2">Navegación</div>
             <div className="space-y-2">
@@ -193,14 +193,14 @@ export default function App() {
           </div>
         </aside>
 
-        <main className="glass-panel flex-1 flex flex-col min-h-0 overflow-hidden animate-rise delay-1">
+        <main className="glass-panel flex-1 flex flex-col min-h-0 lg:h-[calc(100vh-172px)] overflow-hidden">
           <div className="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 py-4 md:px-6">
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-nowrap gap-2 overflow-x-auto soft-scrollbar">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`tab-pill inline-flex items-center gap-1.5 ${activeTab === tab.id ? "is-active" : ""}`}
+                  className={`tab-pill inline-flex items-center gap-1.5 whitespace-nowrap ${activeTab === tab.id ? "is-active" : ""}`}
                 >
                   {tab.icon}
                   {tab.label}
@@ -229,7 +229,7 @@ export default function App() {
             </div>
           </div>
 
-          <div ref={contentRef} className="flex-1 overflow-y-auto soft-scrollbar p-4 md:p-6">
+          <div ref={contentRef} className="flex-1 overflow-y-scroll soft-scrollbar stable-scroll p-4 md:p-6">
             {activeTab === "hallazgos" && (
               <Tab1Hallazgos platformFilter={platformFilter} severityFilter={severityFilter} />
             )}
